@@ -1,0 +1,43 @@
+@startuml
+interface Sujeto {
+  + registrarObserver(o: Observer): void
+  + removerObserver(o: Observer): void
+  + notificarObservers(): void
+}
+
+interface Observer {
+  + actualizar(temperatura: float): void
+}
+
+class MonitorTiempo {
+  - temperatura: float
+  - observers: List<Observer>
+  + MonitorTiempo()
+  + setTemperatura(t: float): void
+  + getTemperatura(): float
+  + registrarObserver(o: Observer): void
+  + removerObserver(o: Observer): void
+  + notificarObservers(): void
+}
+
+class PantallaLCD {
+  + actualizar(temperatura: float): void
+}
+
+class VentanaDeComputador {
+  + actualizar(temperatura: float): void
+}
+
+class PantallaDeRelojInteligente {
+  + actualizar(temperatura: float): void
+}
+
+' Relaciones del patrón Observer
+Sujeto <|.. MonitorTiempo
+Observer <|.. PantallaLCD
+Observer <|.. VentanaDeComputador
+Observer <|.. PantallaDeRelojInteligente
+
+' Agregación (El Monitor tiene una lista de Observers)
+MonitorTiempo o--> Observer : "observers"
+@enduml
